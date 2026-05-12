@@ -1,0 +1,3 @@
+".\Objects\STARTUP.obj" 
+TO ".\Objects\blink89s52" 
+PRINT(".\Listings\blink89s52.m51") RAMSIZE(256) 

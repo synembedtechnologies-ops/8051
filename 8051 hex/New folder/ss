@@ -1,0 +1,32 @@
+#include <reg52.h>
+
+// LED pin definition
+sbit LED = P2^0;
+
+// Delay function (stable, no warning)
+void delay(unsigned int ms)
+{
+    unsigned int i, j;
+
+    for(i = 0; i < ms; i++)
+    {
+        for(j = 0; j < 112; j++)
+        {
+            ;   // empty loop (no optimization issue)
+        }
+    }
+}
+
+void main(void)
+{
+    LED = 1;   // OFF initially
+
+    while(1)
+    {
+        LED = 0;   // ON
+        delay(500);
+
+        LED = 1;   // OFF
+        delay(500);
+    }
+}
